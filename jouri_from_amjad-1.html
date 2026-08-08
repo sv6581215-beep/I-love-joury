@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إلى جوري من أمجد ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#ffe1ec,#fff7fb);color:#5b1733;overflow-x:hidden}
+.wrap{max-width:520px;margin:auto;padding:28px 16px 60px}
+.card{background:rgba(255,255,255,.92);border-radius:30px;padding:28px 22px;text-align:center;box-shadow:0 15px 45px #b94d7228;margin-bottom:18px}
+.heart{font-size:55px;animation:pulse 1.5s infinite}
+h1{margin:8px 0;color:#c72f65;font-size:34px}
+h2{color:#c72f65}
+p{font-size:19px;line-height:2}
+.poem{background:#fff0f5;border-radius:22px;padding:18px;font-size:20px;line-height:2.1}
+button{border:0;border-radius:18px;padding:14px 22px;margin:7px;font-size:17px;background:#e83e75;color:white;box-shadow:0 6px 15px #e83e7540}
+button.alt{background:#ffd1df;color:#a61f52}
+.hidden{display:none}
+#answer{font-weight:bold;color:#c72f65;font-size:20px}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.float{position:fixed;bottom:-40px;animation:up 7s linear infinite;opacity:.65;z-index:-1}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <div class="heart">❤️</div>
+    <h1>إلى جوري</h1>
+    <p>من أمجد، الشخص اللي عنده اعتراف صغير… بس يمكن قلبه ما عاد يعرف يخبيه.</p>
+    <button onclick="show('love')">افتحي الرسالة 💌</button>
+    <div id="love" class="hidden">
+      <p><b>جوري، أمجد يحبك… وغرقان في حبك.</b><br>
+      مو مجرد كلام ينقال، أنتِ صرتِ من الأشياء الحلوة اللي تخلي يومه أجمل. 🌷</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>شعر صغير لجوري 🌹</h2>
+    <div class="poem">
+      يا جوري يا وردةٍ وسط قلبي لها مكان<br>
+      يا أجمل حكايةٍ ما ودي لها آخر زمان<br>
+      إن كان للحب بحر، فأمجد غرقان<br>
+      وإن كان للقلب وطن، فجوري فيه الأمان ❤️
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>سؤال لجوري 👀</h2>
+    <p>لو أمجد قال لك: «وجودك يعني لي كثير»… وش يكون ردك؟</p>
+    <button onclick="answer('يعني لي أكثر مما تتخيلين ❤️')">وأنت تعني لي كثير ❤️</button>
+    <button class="alt" onclick="answer('خلّيني أفكر شوي 😂')">خليني أفكر 😂</button>
+    <div id="answer"></div>
+  </section>
+
+  <section class="card">
+    <h2>آخر شيء… 💗</h2>
+    <p>جوري، مهما حاول أمجد يكتب، الكلام بيظل أقل من اللي بقلبه.</p>
+    <p><b>أنتِ مو بس شخص يحبه… أنتِ شخص غالي عليه، ويتمنى يشوفه دايم بخير ومبسوط.</b></p>
+    <button onclick="document.getElementById('final').classList.remove('hidden')">اضغطي هنا ✨</button>
+    <p id="final" class="hidden">جوري، أمجد يحبك، وغرقان في حبك… ويمكن أجمل شيء صار له إنه عرفك. ❤️🌷</p>
+  </section>
+</div>
+<script>
+function show(id){document.getElementById(id).classList.remove('hidden')}
+function answer(t){document.getElementById('answer').textContent=t}
+for(let i=0;i<18;i++){
+ const x=document.createElement('div'); x.className='float'; x.textContent=['❤','💗','🌷','✨'][i%4];
+ x.style.left=Math.random()*100+'vw'; x.style.fontSize=(16+Math.random()*24)+'px';
+ x.style.animationDelay=Math.random()*7+'s'; document.body.appendChild(x);
+}
+</script>
+</body>
+</html>
